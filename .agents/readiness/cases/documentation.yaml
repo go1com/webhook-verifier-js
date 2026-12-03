@@ -1,0 +1,50 @@
+schema_version: 1
+cases:
+  documentation:
+    documents:
+      - path: AGENTS.md
+        required_checks:
+          - id: purpose-and-scope
+            claim: Instructions describe the package purpose, implementation paths, and bounded change scope using tracked repository evidence.
+            component: guides
+            quality_area: architecture
+          - id: verification-commands
+            claim: Documented runtime versions and local check commands match the package manifest and CI workflow.
+            component: sensors
+            quality_area: functional_behavior
+          - id: safe-recovery
+            claim: Instructions explain safe local check recovery and when to stop because a prerequisite or safe verification path is unavailable.
+            component: steering_loop
+            quality_area: security
+        sampling_requirements:
+          - id: guide-evidence
+            claim: Trace package setup and verification instructions to tracked manifests, workflows, source, or tests.
+            minimum: 2
+      - path: REVIEW.md
+        required_checks:
+          - id: signature-review-contracts
+            claim: Blocking review rules describe falsifiable signature authenticity and freshness contracts with implementation and test evidence.
+            component: guides
+            quality_area: functional_behavior
+          - id: review-verification
+            claim: Declared local verification commands match tracked package scripts and CI behavior.
+            component: sensors
+            quality_area: functional_behavior
+          - id: review-safety-boundary
+            claim: Review guidance distinguishes synthetic local checks from production secrets and endpoints.
+            component: steering_loop
+            quality_area: security
+        sampling_requirements:
+          - id: review-evidence
+            claim: Trace blocking signature rules to tracked implementation and regression tests.
+            minimum: 2
+      - path: README.md
+        required_checks:
+          - id: documented-api
+            claim: Usage examples for the public verifier API match its exports and checked-in behavior tests.
+            component: guides
+            quality_area: functional_behavior
+        sampling_requirements:
+          - id: api-evidence
+            claim: Trace documented verification behavior to tracked exports, implementation, and tests.
+            minimum: 2

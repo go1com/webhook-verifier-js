@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "suite": "webhook-verifier-js-codebase-readiness",
+  "version": 1,
+  "service": {
+    "name": "webhook-verifier-js",
+    "repository": "go1com/webhook-verifier-js"
+  },
+  "hard_gates": [
+    {
+      "id": "signature-authenticity",
+      "quality_area": "security",
+      "description": "Incoming webhook signatures must match the HMAC-SHA256 digest calculated from the supplied secret, timestamp, and payload.",
+      "pass": "The verifier calculates and checks the configured signature version's HMAC-SHA256 digest, and tracked tests demonstrate acceptance of a valid signature and rejection of a signature generated with a different secret.",
+      "fail": "The verifier bypasses digest validation or tracked behavior accepts a signature generated with a different secret.",
+      "unverified": "The verifier implementation or relevant tracked tests are missing or cannot establish the signature authenticity behavior."
+    }
+  ],
+  "cases": [
+    {
+      "id": "signature-verification-path",
+      "component": "guides",
+      "quality_area": "architecture",
+      "task": "Trace the public signature verification API from its exports through timestamp and version validation to HMAC calculation and error handling.",
+      "required_evidence": [
+        "public exports and owning verifier implementation",
+        "timestamp, version, and digest validation behavior"
+      ],
+      "evidence_hints": [
+        "src/index.ts",
+        "src/signature-verifier.ts",
+        "src/config.ts",
+        "src/signature-verifier.exceptions.ts"
+      ]
+    },
+    {
+      "id": "signature-regression-sensors",
+      "component": "sensors",
+      "quality_area": "functional_behavior",
+      "task": "Identify the tracked tests and declared commands that detect incorrect signature, stale timestamp, or unsupported version behavior.",
+      "required_evidence": [
+        "tests for valid and invalid signature behavior",
+        "package and CI commands that run tests and compile the TypeScript source"
+      ],
+      "evidence_hints": [
+        "test/signature-verifier.spec.ts",
+        "test/internal/create-signature.spec.ts",
+        "package.json",
+        ".github/workflows/node.js.yml"
+      ]
+    },
+    {
+      "id": "failure-diagnostic-recovery",
+      "component": "steering_loop",
+      "quality_area": "maintainability",
+      "task": "Trace how a signature verification regression maps to its error class, owning test, declared rerun, and safe stop boundary.",
+      "required_evidence": [
+        "verifier error classes and corresponding regression tests",
+        "local test command and guidance for handling missing prerequisites or unsafe inputs"
+      ],
+      "evidence_hints": [
+        "src/signature-verifier.exceptions.ts",
+        "src/signature-verifier.ts",
+        "test/signature-verifier.spec.ts",
+        "AGENTS.md",
+        "package.json"
+      ]
+    }
+  ]
+}

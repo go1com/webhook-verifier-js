@@ -1,0 +1,31 @@
+schema_version: 2
+profile_version: 1
+service:
+  name: webhook-verifier-js
+  repository: go1com/webhook-verifier-js
+gates:
+  documentation:
+    suite: webhook-verifier-js-documentation-readiness
+    documents:
+      - path: AGENTS.md
+        expected_load_behavior: automatic
+        required: true
+        behavior_cases: false
+      - path: REVIEW.md
+        expected_load_behavior: explicit
+        required: true
+        behavior_cases: false
+      - path: README.md
+        expected_load_behavior: explicit
+        required: true
+        behavior_cases: false
+    evidence_focus:
+      - supported runtime versions and local check commands against package metadata and CI
+      - public signature verification behavior against source and tests
+      - signature authenticity and timestamp boundaries against implementation and regression tests
+      - safe local verification boundaries and failure recovery
+    case_files:
+      - .agents/readiness/cases/documentation.yaml
+  codebase:
+    suite: webhook-verifier-js-codebase-readiness
+    profile: .agents/readiness/cases/codebase.json
